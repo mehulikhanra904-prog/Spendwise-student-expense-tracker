@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendWise – Smart Student Expense Tracker</title>
+  <meta name="description" content="Track daily college expenses, manage monthly budgets, analyze spending patterns, and export CSV reports with SpendWise." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="landing-body">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="SpendWise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+          </svg>
+        </span>
+        <span>Spend<span class="brand-text-accent">Wise</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#categories">Categories</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+      </div>
+
+      <button
+        type="button"
+        id="mobileNavToggle"
+        class="mobile-nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavPanel"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileNavPanel" class="mobile-nav-panel" role="region" aria-label="Mobile navigation">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#categories">Categories</a>
+      <div class="mobile-nav-actions">
+        <a href="login.html" class="btn btn-secondary">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Built for College Students</span>
+          <h1>Track Smart. Spend Better. <span>Save More.</span></h1>
+          <p class="hero-subtitle">
+            SpendWise helps students log daily expenses in INR, stay within monthly allowances,
+            visualize spending by category, and export clean expense reports—all in one private workspace.
+          </p>
+          <div class="hero-actions">
+            <a href="register.html" class="btn btn-primary btn-lg">Create Free Account</a>
+            <a href="login.html" class="btn btn-secondary btn-lg">Login to Dashboard</a>
+          </div>
+          <div class="hero-notes">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              Private per-account data
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h12" />
+                <path d="M6 8h12" />
+                <path d="m6 13 8.5 8" />
+                <path d="M6 13h3a4 4 0 0 0 0-8" />
+              </svg>
+              Designed for INR (₹)
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              One-click CSV export
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Application workflow overview">
+          <div class="hero-panel-header">
+            <span class="hero-panel-title">Inside SpendWise</span>
+            <span class="hero-panel-pill">Workflow</span>
+          </div>
+          <div class="workflow-list">
+            <div class="workflow-item">
+              <div class="workflow-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </div>
+              <div>
+                <h3>Log Daily Transactions</h3>
+                <p>Record title, INR amount, category, date, and optional notes in seconds.</p>
+              </div>
+            </div>
+
+            <div class="workflow-item">
+              <div class="workflow-icon cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20v-6" />
+                  <path d="M6 20V10" />
+                  <path d="M18 20V4" />
+                </svg>
+              </div>
+              <div>
+                <h3>Monitor Monthly Charts</h3>
+                <p>Track actual spending trends and category breakdowns powered by Chart.js.</p>
+              </div>
+            </div>
+
+            <div class="workflow-item">
+              <div class="workflow-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </div>
+              <div>
+                <h3>Stay Ahead of Your Budget</h3>
+                <p>Set monthly limits and receive clear warnings before overspending.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Features</span>
+          <h2>Everything you need to manage student finances</h2>
+          <p>Simple, focused tools built around how college students actually spend every month.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <h3>Daily Expense Tracking</h3>
+            <p>Add, edit, and delete daily expenses with full details including title, amount in INR, category, date, and description.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </div>
+            <h3>Monthly Budget Control</h3>
+            <p>Set a custom spending limit for each month, track utilization visually, and view warnings as you approach your limit.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              </svg>
+            </div>
+            <h3>Smart Categorization</h3>
+            <p>Group spending under practical categories like Food &amp; Mess, Hostel, Transport, Academics, Subscriptions, and more.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="m19 9-5 5-4-4-3 3" />
+              </svg>
+            </div>
+            <h3>Visual Spending Analytics</h3>
+            <p>Inspect monthly spending patterns and category distributions through interactive charts powered by live database records.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+            <h3>Search, Filter &amp; Sort</h3>
+            <p>Find any transaction quickly by keyword, category, or date range, and sort entries by date or amount.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <h3>CSV Expense Reports</h3>
+            <p>Download your recorded expenses as a clean CSV file for semester reviews, spreadsheets, or sharing with parents.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">How It Works</span>
+          <h2>Get started in three simple steps</h2>
+          <p>No complicated setup—just register, set your monthly allowance, and start logging expenses.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">1</div>
+            <h3>Create Your Account</h3>
+            <p>Register securely with your name, email, and password. Your data is isolated to your account with JWT authentication.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">2</div>
+            <h3>Set a Monthly Budget</h3>
+            <p>Enter your monthly allowance on the Budget page so SpendWise can calculate your remaining balance and utilization.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">3</div>
+            <h3>Track, Analyze &amp; Export</h3>
+            <p>Log daily purchases, watch your category charts update from your saved data, and export CSV reports whenever needed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Categories -->
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Categories</span>
+          <h2>Tailored for everyday student spending</h2>
+          <p>Organize every rupee into clear categories so you always know where your money goes.</p>
+        </div>
+
+        <div class="categories-wrap">
+          <span class="category-chip"><span class="category-dot"></span>Food &amp; Mess</span>
+          <span class="category-chip"><span class="category-dot cyan"></span>Hostel &amp; Rent</span>
+          <span class="category-chip"><span class="category-dot"></span>Transport</span>
+          <span class="category-chip"><span class="category-dot cyan"></span>Books &amp; Academics</span>
+          <span class="category-chip"><span class="category-dot"></span>Subscriptions</span>
+          <span class="category-chip"><span class="category-dot cyan"></span>Entertainment</span>
+          <span class="category-chip"><span class="category-dot"></span>Shopping</span>
+          <span class="category-chip"><span class="category-dot cyan"></span>Health</span>
+          <span class="category-chip"><span class="category-dot"></span>Miscellaneous</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <h2>Ready to take control of your monthly budget?</h2>
+            <p>Create your SpendWise account and start building better spending habits throughout college.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="register.html" class="btn btn-primary btn-lg">Register Now</a>
+            <a href="login.html" class="btn btn-secondary btn-lg">Login</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-meta">
+        &copy; <span data-current-year></span> SpendWise – Smart Student Expense Tracker. Track Smart. Spend Better. Save More.
+      </p>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

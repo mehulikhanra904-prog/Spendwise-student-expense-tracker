@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – SpendWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Brand Panel -->
+    <aside class="auth-brand-panel">
+      <a href="index.html" class="brand" aria-label="SpendWise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+          </svg>
+        </span>
+        <span>Spend<span class="brand-text-accent">Wise</span></span>
+      </a>
+
+      <div class="auth-brand-copy">
+        <h1>Start tracking every rupee with <span>clarity</span>.</h1>
+        <p>Create your free student account to log expenses, set monthly budgets, and see exactly where your allowance goes.</p>
+        <ul class="auth-checklist">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Private dashboard with hashed passwords and JWT auth
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Monthly budget limits with overspending warnings
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Real-time charts and downloadable CSV reports
+          </li>
+        </ul>
+      </div>
+
+      <p class="auth-brand-footer">Track Smart. Spend Better. Save More.</p>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="auth-form-panel">
+      <div class="auth-mobile-brand">
+        <a href="index.html" class="brand" aria-label="SpendWise home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+            </svg>
+          </span>
+          <span>Spend<span class="brand-text-accent">Wise</span></span>
+        </a>
+      </div>
+
+      <section class="auth-card" aria-labelledby="registerHeading">
+        <div class="auth-card-header">
+          <h2 id="registerHeading">Create your account</h2>
+          <p>Enter your details to begin tracking your student expenses.</p>
+        </div>
+
+        <div id="registerAlert" class="form-alert form-alert-error hidden" role="alert" aria-live="polite"></div>
+
+        <form id="registerForm" class="form-stack" novalidate>
+          <div class="form-group">
+            <label for="fullName" class="form-label">Full name<span class="required-mark">*</span></label>
+            <input
+              type="text"
+              id="fullName"
+              name="name"
+              class="form-control"
+              placeholder="e.g., Aarav Sharma"
+              autocomplete="name"
+              required
+              minlength="2"
+              maxlength="100"
+              aria-describedby="nameError"
+            />
+            <span id="nameError" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail" class="form-label">Email address<span class="required-mark">*</span></label>
+            <input
+              type="email"
+              id="registerEmail"
+              name="email"
+              class="form-control"
+              placeholder="you@college.edu"
+              autocomplete="email"
+              required
+              maxlength="150"
+              aria-describedby="emailError"
+            />
+            <span id="emailError" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword" class="form-label">Password<span class="required-mark">*</span></label>
+            <div class="password-field">
+              <input
+                type="password"
+                id="registerPassword"
+                name="password"
+                class="form-control"
+                placeholder="At least 8 characters"
+                autocomplete="new-password"
+                required
+                minlength="8"
+                maxlength="72"
+                aria-describedby="passwordHint passwordError"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="registerPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="icon-eye-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+            <span id="passwordHint" class="form-hint">Use at least 8 characters with letters and numbers.</span>
+            <span id="passwordError" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm password<span class="required-mark">*</span></label>
+            <div class="password-field">
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirm_password"
+                class="form-control"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                required
+                aria-describedby="confirmPasswordError"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="confirmPassword"
+                aria-label="Show confirm password"
+                aria-pressed="false"
+              >
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="icon-eye-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+            <span id="confirmPasswordError" class="field-error" role="alert"></span>
+          </div>
+
+          <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account? <a href="login.html">Login here</a>
+        </p>
+      </section>
+
+      <a href="index.html" class="auth-back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        Back to home
+      </a>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget – SpendWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Dark Navy Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Application navigation">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand" aria-label="SpendWise dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+            </svg>
+          </span>
+          <span>Spend<span class="brand-text-accent">Wise</span></span>
+        </a>
+        <button type="button" id="sidebarClose" class="sidebar-close" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-title">Menu</span>
+        <a href="dashboard.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="transactions.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+          <span>Transactions</span>
+        </a>
+
+        <a href="budget.html" class="sidebar-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20" />
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+          <span>Budget</span>
+        </a>
+
+        <span class="nav-section-title" style="margin-top: 14px;">Reports</span>
+        <button type="button" id="sidebarExportCsvBtn" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Export CSV</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-summary">
+          <div id="userAvatar" class="user-avatar" aria-hidden="true">SW</div>
+          <div class="user-info">
+            <div id="userName" class="user-name">Student Account</div>
+            <div id="userEmail" class="user-email">Sign in to sync data</div>
+          </div>
+        </div>
+        <button type="button" id="logoutBtn" class="btn-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title">Budget</h1>
+            <p class="page-subtitle">Set monthly limits, monitor utilization, and avoid overspending</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="period-controls" aria-label="Select budget period">
+            <label for="viewMonth" class="sr-only">Month</label>
+            <select id="viewMonth">
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3">March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6">June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+            <label for="viewYear" class="sr-only">Year</label>
+            <select id="viewYear">
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Dynamic Warning Banner -->
+        <div id="budgetStatusBanner" class="status-banner hidden" role="status" aria-live="polite">
+          <div class="status-banner-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span id="budgetStatusText"></span>
+          </div>
+        </div>
+
+        <!-- Budget KPI Cards -->
+        <section class="stats-grid stats-grid-3" aria-label="Budget summary">
+          <article class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Monthly Budget Limit</span>
+              <span class="stat-icon indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </span>
+            </div>
+            <div id="budgetLimitValue" class="stat-value tabular-nums">₹0.00</div>
+            <p id="budgetPeriodText" class="stat-meta">No limit set for selected month</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Total Spent</span>
+              <span class="stat-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              </span>
+            </div>
+            <div id="budgetSpentValue" class="stat-value tabular-nums">₹0.00</div>
+            <p class="stat-meta">Actual recorded expenses</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Remaining Balance</span>
+              <span class="stat-icon green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                </svg>
+              </span>
+            </div>
+            <div id="budgetRemainingValue" class="stat-value tabular-nums">₹0.00</div>
+            <p id="budgetRemainingMeta" class="stat-meta">Set a budget to track balance</p>
+          </article>
+        </section>
+
+        <!-- Budget Utilization Card -->
+        <section class="panel-card" aria-labelledby="utilizationHeading">
+          <div class="panel-header">
+            <div>
+              <h2 id="utilizationHeading" class="panel-title">Budget Utilization</h2>
+              <p class="panel-subtitle">Calculated from your saved budget and recorded monthly expenses</p>
+            </div>
+            <span id="utilizationBadge" class="badge badge-neutral">Not Configured</span>
+          </div>
+          <div class="panel-body">
+            <div class="utilization-header">
+              <span id="utilizationPercent" class="utilization-percent tabular-nums">0%</span>
+              <span id="utilizationRatio" class="form-hint tabular-nums">₹0.00 of ₹0.00 used</span>
+            </div>
+
+            <div class="progress-track" role="progressbar" aria-label="Monthly budget utilization" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budgetProgressTrack">
+              <div id="budgetProgressFill" class="progress-fill"></div>
+            </div>
+
+            <div class="utilization-meta">
+              <div>
+                <p class="meta-item-label">Status</p>
+                <p id="budgetHealthText" class="meta-item-value">Waiting for budget</p>
+              </div>
+              <div>
+                <p class="meta-item-label">Days Left in Month</p>
+                <p id="daysLeftValue" class="meta-item-value tabular-nums">—</p>
+              </div>
+              <div>
+                <p class="meta-item-label">Suggested Daily Limit</p>
+                <p id="dailySafeSpend" class="meta-item-value tabular-nums">—</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Set / Update Budget & History Grid -->
+        <section class="budget-grid">
+          <article class="panel-card" aria-labelledby="budgetFormHeading">
+            <div class="panel-header">
+              <div>
+                <h2 id="budgetFormHeading" class="panel-title">Set or Update Monthly Budget</h2>
+                <p class="panel-subtitle">Choose a month and enter your target spending limit</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="budgetFormAlert" class="form-alert hidden" role="alert" aria-live="polite"></div>
+
+              <form id="budgetForm" class="form-stack" novalidate>
+                <input type="hidden" id="editingBudgetId" name="id" />
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="budgetMonth" class="form-label">Month<span class="required-mark">*</span></label>
+                    <select id="budgetMonth" name="month" class="form-control" required>
+                      <option value="1">January</option>
+                      <option value="2">February</option>
+                      <option value="3">March</option>
+                      <option value="4">April</option>
+                      <option value="5">May</option>
+                      <option value="6">June</option>
+                      <option value="7">July</option>
+                      <option value="8">August</option>
+                      <option value="9">September</option>
+                      <option value="10">October</option>
+                      <option value="11">November</option>
+                      <option value="12">December</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="budgetYear" class="form-label">Year<span class="required-mark">*</span></label>
+                    <select id="budgetYear" name="year" class="form-control" required>
+                      <option value="2024">2024</option>
+                      <option value="2025">2025</option>
+                      <option value="2026">2026</option>
+                      <option value="2027">2027</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="monthlyLimit" class="form-label">Monthly Limit (INR)<span class="required-mark">*</span></label>
+                  <div class="input-with-prefix">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input
+                      type="number"
+                      id="monthlyLimit"
+                      name="monthly_limit"
+                      class="form-control tabular-nums"
+                      placeholder="e.g., 8000"
+                      step="0.01"
+                      min="1"
+                      max="10000000"
+                      required
+                      aria-describedby="monthlyLimitError"
+                    />
+                  </div>
+                  <span id="monthlyLimitError" class="field-error" role="alert"></span>
+                </div>
+
+                <button type="submit" id="saveBudgetBtn" class="btn btn-primary btn-block">Save Monthly Budget</button>
+              </form>
+            </div>
+          </article>
+
+          <article class="panel-card" aria-labelledby="budgetHistoryHeading">
+            <div class="panel-header">
+              <div>
+                <h2 id="budgetHistoryHeading" class="panel-title">Saved Monthly Budgets</h2>
+                <p class="panel-subtitle">Click edit to update any previously configured month</p>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Month</th>
+                    <th scope="col" class="text-right">Limit (INR)</th>
+                    <th scope="col" class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="budgetHistoryBody"></tbody>
+              </table>
+            </div>
+
+            <div id="budgetHistoryEmpty" class="empty-state">
+              <div class="empty-state-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </div>
+              <h3>No budgets saved yet</h3>
+              <p>Use the form on the left to set your first monthly allowance.</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/budget.js"></script>
+</body>
+</html>

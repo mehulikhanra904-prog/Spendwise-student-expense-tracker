@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – SpendWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Dark Navy Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Application navigation">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand" aria-label="SpendWise dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+            </svg>
+          </span>
+          <span>Spend<span class="brand-text-accent">Wise</span></span>
+        </a>
+        <button type="button" id="sidebarClose" class="sidebar-close" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-title">Menu</span>
+        <a href="dashboard.html" class="sidebar-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="transactions.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+          <span>Transactions</span>
+        </a>
+
+        <a href="budget.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20" />
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+          <span>Budget</span>
+        </a>
+
+        <span class="nav-section-title" style="margin-top: 14px;">Reports</span>
+        <button type="button" id="sidebarExportCsvBtn" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Export CSV</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-summary">
+          <div id="userAvatar" class="user-avatar" aria-hidden="true">SW</div>
+          <div class="user-info">
+            <div id="userName" class="user-name">Student Account</div>
+            <div id="userEmail" class="user-email">Sign in to sync data</div>
+          </div>
+        </div>
+        <button type="button" id="logoutBtn" class="btn-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Monthly spending overview &amp; insights</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="currentPeriodLabel" class="period-pill"></span>
+          <a href="transactions.html#add" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span class="btn-text-hide-sm">Add Expense</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Dynamic Budget Alert Banner (Hidden until threshold reached) -->
+        <div id="dashboardBudgetAlert" class="status-banner hidden" role="status" aria-live="polite">
+          <div class="status-banner-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span id="dashboardBudgetAlertText"></span>
+          </div>
+          <a href="budget.html" class="btn btn-secondary btn-sm">Review Budget</a>
+        </div>
+
+        <!-- KPI Stat Cards -->
+        <section class="stats-grid" aria-label="Monthly summary metrics">
+          <article class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Total Monthly Expenses</span>
+              <span class="stat-icon indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3h12" />
+                  <path d="M6 8h12" />
+                  <path d="m6 13 8.5 8" />
+                  <path d="M6 13h3a4 4 0 0 0 0-8" />
+                </svg>
+              </span>
+            </div>
+            <div id="statMonthlyExpenses" class="stat-value tabular-nums">₹0.00</div>
+            <p id="statMonthlyExpensesMeta" class="stat-meta">Current month total</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Remaining Monthly Budget</span>
+              <span class="stat-icon green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                </svg>
+              </span>
+            </div>
+            <div id="statRemainingBudget" class="stat-value tabular-nums">₹0.00</div>
+            <p id="statRemainingBudgetMeta" class="stat-meta">No budget set yet</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Transactions</span>
+              <span class="stat-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </span>
+            </div>
+            <div id="statTransactionCount" class="stat-value tabular-nums">0</div>
+            <p id="statTransactionCountMeta" class="stat-meta">Recorded this month</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Highest Spending Category</span>
+              <span class="stat-icon amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                </svg>
+              </span>
+            </div>
+            <div id="statTopCategory" class="stat-value">—</div>
+            <p id="statTopCategoryMeta" class="stat-meta">No expenses recorded yet</p>
+          </article>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="charts-grid" aria-label="Spending analytics charts">
+          <article class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Monthly Expense Trend</h2>
+                <p class="panel-subtitle">Actual totals grouped by month (INR)</p>
+              </div>
+              <span class="badge badge-indigo">Bar Chart</span>
+            </div>
+            <div class="panel-body">
+              <div class="chart-container">
+                <canvas id="monthlyChart" aria-label="Monthly expense chart" role="img"></canvas>
+                <div id="monthlyChartEmpty" class="chart-empty">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18" />
+                    <path d="M18 17V9" />
+                    <path d="M13 17V5" />
+                    <path d="M8 17v-3" />
+                  </svg>
+                  <p>No monthly expense data yet. Add transactions to see your trend chart.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Category-wise Expenses</h2>
+                <p class="panel-subtitle">Share of spending by category</p>
+              </div>
+              <span class="badge badge-cyan">Doughnut</span>
+            </div>
+            <div class="panel-body">
+              <div class="chart-container">
+                <canvas id="categoryChart" aria-label="Category-wise expense chart" role="img"></canvas>
+                <div id="categoryChartEmpty" class="chart-empty">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                    <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                  </svg>
+                  <p>No category breakdown yet. Record an expense to populate this chart.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Recent Transactions -->
+        <section class="panel-card" aria-labelledby="recentHeading">
+          <div class="panel-header">
+            <div>
+              <h2 id="recentHeading" class="panel-title">Recent Transactions</h2>
+              <p class="panel-subtitle">Your latest recorded expenses</p>
+            </div>
+            <a href="transactions.html" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Title</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Date</th>
+                  <th scope="col" class="text-right">Amount (INR)</th>
+                </tr>
+              </thead>
+              <tbody id="recentTransactionsBody"></tbody>
+            </table>
+          </div>
+
+          <div id="recentEmptyState" class="empty-state">
+            <div class="empty-state-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+            </div>
+            <h3>No transactions yet</h3>
+            <p>Start logging your daily college expenses to populate your dashboard metrics and charts.</p>
+            <a href="transactions.html#add" class="btn btn-primary btn-sm">Add Your First Expense</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
